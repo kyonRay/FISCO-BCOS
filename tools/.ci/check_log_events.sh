@@ -64,12 +64,12 @@ while IFS= read -r entry; do
             continue
         fi
     fi
-    hits=$(cd "${ROOT}" && grep -rn --include='*.cpp' --include='*.h' \
+    hits=$(cd "${ROOT}" && grep -rno --include='*.cpp' --include='*.h' \
         -E "LOG_DESC\(\"([\^+# ]*)${name}\"\)" ${dirs} | wc -l | tr -d ' ')
     count=$((count + 1))
     if [ "${hits}" != "1" ]; then
         echo "FAIL ${entry}: expected exactly 1 LOG_DESC, found ${hits}"
-        cd "${ROOT}" && grep -rn --include='*.cpp' --include='*.h' \
+        cd "${ROOT}" && grep -rno --include='*.cpp' --include='*.h' \
             -E "LOG_DESC\(\"([\^+# ]*)${name}\"\)" ${dirs} | sed 's/^/    /'
         failed=1
     fi

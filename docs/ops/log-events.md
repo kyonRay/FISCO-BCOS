@@ -8,7 +8,7 @@
 info|2026-10-09 14:02:11.031|io-0x16e293000|[CONSENSUS][PBFT]ViewChangeTriggered,reason=consensus_timeout,waitingIndex=129,waitedMs=3001,view=3,toView=4,changeCycle=1,leaderIdx=0
 ```
 
-四段用 `|` 分隔：级别、时间、线程、消息。消息 = 连续的 `[badge]` + 事件名 + `,k=v` 序列。事件名是 badge 后第一个词，同一组 badge 下唯一。三个名字由多处各打一份：`BlockCommitted`（PBFT 落账本、块同步落账本）、`BlockStat`（每个模块一行）、`TxExecuted`（旧调度器与 baseline 调度器），靠 badge 区分，grep 时带上 badge（如 `'\[BLOCK SYNC\].*BlockCommitted'`）。下表把它们写成 `前缀:名字`，前缀是 `tools/.ci/check_log_events.sh` 里 `MODULE_DIRS` 的模块目录键，不是 channel：`BASELINE` 指 `transaction-scheduler/` 目录，那里的行走 SCHEDULER channel。`tools/.ci/check_log_events.sh` 在 CI 里逐行核本手册：不带前缀的名字在除 `BASELINE` 外的全部模块目录里 `LOG_DESC` 恰好一处，带前缀的在该模块目录里恰好一处。三个装饰符保留在事件名前面：`^^^^^^^^Report`、`++++++++++++++++ PrePrepareSent`、`######## CommitQuorum`；`[blk-N]` 与 `[METRIC]` 这两个 badge 也原样保留。
+四段用 `|` 分隔，依次是级别、时间、线程和消息。消息由 `[badge]`、事件名和 `,k=v` 序列组成。遇到 `BlockCommitted`、`BlockStat` 和 `TxExecuted` 等同名事件，查询时带上 badge，例如 `'\[BLOCK SYNC\].*BlockCommitted'`。表里的 `前缀:名字` 用模块区分同名事件，`BASELINE` 对应 `transaction-scheduler/`，日志仍走 SCHEDULER channel。已登记事件由 `tools/.ci/check_log_events.sh` 校验。部分事件带装饰前缀，例如 `^^^^^^^^Report`、`++++++++++++++++ PrePrepareSent` 和 `######## CommitQuorum`。
 
 `grep <事件名> log/log_*.log` 就是精确查询。
 

@@ -1,10 +1,12 @@
 name: Commit Check
 on:
   pull_request:
-    paths-ignore:
-      - "docs/**"
-      - "Changelog.md"
-      - "README.md"
+    paths:
+      - "**"
+      - "!docs/**"
+      - "docs/ops/log-events.md"
+      - "!ChangeLog.md"
+      - "!README.md"
   release:
     types: [published, created, edited]
 
@@ -26,4 +28,7 @@ jobs:
           python3 -m pip install --user "clang-format==$(cat tools/.ci/clang-format-version)"
           export PATH="$HOME/.local/bin:$PATH"
           bash tools/.ci/check-commit.sh
+          python3 tools/.ci/test_check_local_issues.py
+          python3 tools/.ci/check_local_issues.py --base HEAD^
+          bash tools/.ci/test_check_log_events.sh
           bash tools/.ci/check_log_events.sh

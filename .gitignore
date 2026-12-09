@@ -104,3 +104,8 @@ CLAUDE.local.md
 
 # Local build_chain.sh output
 tools/nodes/
+
+# Local workspace artifacts
+/.scratch/
+/.archify/
+/.deployments/
